@@ -1,0 +1,335 @@
+<html>
+<head>
+<title>Check </title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/check.css') }}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+.split img:hover {
+    webkit-filter: blur(1.5px); /* Chrome, Safari, Opera */
+    filter: blur(1.5px);}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  }
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 350px;
+  background-color:  #084e47;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+font-size: 15px;
+
+  /* Position the tooltip */
+  position: absolute;
+  z-index: 1;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+}
+
+.xxx{
+width:100%;
+height:130;
+position:fixed;
+z-index:1;
+background-size:cover;
+overflow-x:hidden;
+overflow-y:hidden;
+top:0;
+background-color:#008080;
+}
+
+.container .left{
+float:left;
+width:50%;
+height:700px;
+background-size:cover;
+background-image:url(./static/images/Untitled design (1).png);
+box-sizing:border-box;
+object-fit: cover;
+}
+
+
+.container .right{
+float:left;
+width:50%;
+height:700px;
+box-sizing:border-box;
+object-fit: cover;
+}
+</style>
+</head>
+
+<body>
+<div class="xxx">
+<h2 style="font-size:35px; color:#FFFFFF;"><center>COMPUTER VISION SYNDROME - QUIZ </h2></center>
+<b><p style="font-size:20px; color:#FFFFFF;"><a href="{{ url_for('home')}}" >Go to Previous page</a></b></p>
+</div>
+
+<div class="container"> 
+<div class="left">
+<img src="./static/images/Untitled design (1).png" width =750 height= 2000>
+</div>
+
+
+<div class="right">
+<form method="post" action="{{ url_for('predict')}}" autocomplete="on" > <br><br> <br> 
+<center><h2 style="color:#EA3C53;">Please Enter Following Details </h2></center>
+
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip">   <label> Gender :</label> </b>
+</div>
+ <select name="gender">
+	<option value=1>Male</option>
+	<option value=0>Female</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip">   <label> Year in the University :</label> </b>
+</div>
+ <select name="year">
+	<option value=0 >Year 1</option>
+	<option value=1 >Year 2</option>
+        <option value=2>Year 3</option>
+	<option value=3>Year 4</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip"><label> Degree Combination in first 2 years: </label> </b>
+</div>
+<select name="degree">
+	<option value=0>Bio</option>
+	<option value=1>IS</option>
+        <option value=3>Physical</option>
+	<option value=2>MB</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip"><label> Pre-existing Eye Disease:</label> </b>
+</div>
+<select name="eyed">
+	<option value=2>No Disease</option>
+	<option value=0>Farsightedness</option>
+        <option value=1>Nearsightedness</option>
+	<option value=4>Squint/Strabismus</option>
+        <option value=3>Other</option>
+    </select>
+</div>
+
+
+<div class="inputfield" "><br> <b>
+ <div class="tooltip"><label> Family members with Eye Diseases:</label> </b>
+<span class="tooltiptext">Do your any of family member suffer from eye related diseases</span>
+</div>
+<select name="fd">
+	<option value=1>Yes</option>
+	<option value=0>No</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+  <div class="tooltip"><label> Taking any medications regularly:</label> </b>
+<span class="tooltiptext">Do you take any medications regularly</span>
+</div>
+<select name="med">
+	<option value=1>Yes</option>
+	<option value=0>No</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+  <div class="tooltip"><label> Wearing Corrective Glasses or Eye lenses:</label> </b>
+<span class="tooltiptext">Do you wear corrective glasses/Eye lenses</span>
+</div>
+<select name="wear">
+	<option value=1>Yes</option>
+	<option value=0>No</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+  <div class="tooltip"><label> Faced for eye Surgeries:</label> </b>
+<span class="tooltiptext">Have you faced for eye surgery in the past</span>
+</div>
+<select name="es">
+	<option value=1>Yes</option>
+	<option value=0>No</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+  <div class="tooltip"><label> Smoking:</label> </b>
+<span class="tooltiptext">Are you smoking</span>
+</div>
+<select name="sm">
+	<option value=1>Yes</option>
+	<option value=0>No</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+  <div class="tooltip"><label> Mostly used Device:</label> </b>
+</div>
+<select name="md">
+	<option value=0>Laptop</option>
+	<option value=1>Mobile Phone</option>
+        <option value=2>PC</option>
+	<option value=3>Tablet</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip">   <label> Brightness Level :</label> </b>
+<span class="tooltiptext">Brightness Level in the mostly used device</span>
+</div>
+ <select name="bright">
+	<option value=4>Less than 40%</option>
+	<option value=0>40% - 60%</option>
+        <option value=1>60% - 80%</option>
+	<option value=2>80% - 100%</option>
+        <option value=3>Never Noticed</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip">   <label> Eye Comfort Facility :</label> </b>
+<span class="tooltiptext">Enabled Eye comfort facility in mostly used Device</span>
+</div>
+ <select name="eyecomfort">
+	<option value=2>Turn on</option>
+	<option value=1>Turn off</option>
+        <option value=0>Not available in the Device</option>
+    </select>
+</div>
+
+<div class="inputfield" "> <br><b>
+<div class="tooltip">   <label>Daily Screen time in Hours: </label> </b>
+<span class="tooltiptext">Daily Hours of vewing screens </span>
+</div>
+<input class="input" name="H1" required="required" type="number" min=0  step=1 max=24 placeholder="Enter value in hours "/>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip">   <label> Dark Mode/Dark themes :</label> </b>
+<span class="tooltiptext">Enabled Dark modes in Youtube/WhatApp etc.</span>
+</div>
+ <select name="darkmode">
+	<option value=1>Yes</option>
+	<option value=0>No</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip">   <label> Installed Blue light filter apps :</label> </b>
+<span class="tooltiptext">Installed apps like Twilight/sFilter/Night Shift etc.</span>
+</div>
+ <select name="filterapp">
+	<option value=1>Yes</option>
+	<option value=0>No</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip"> <label>Sleeping Hours Daily:</label> </b>
+<span class="tooltiptext">Hours of sleeping daily</span>
+</div> 
+<input class="input" name="s1" required="required" type="number" min=0  step=1 max=24 placeholder="Enter value in hours "/>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip">   <label> BedTime :</label> </b>
+</div>
+<select name="bedtime">
+	<option value=5>Between 8 PM to 10 PM </option>
+	<option value=1>Between 10 PM to 11 PM </option>
+        <option value=2 >Between 11 PM to 12 AM </option>
+        <option value=3>Between 12 AM to 1 AM </option>
+        <option value=0>Between 1 AM to 2 AM </option>
+         <option value=4>Between 2 AM to 3 AM </option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip">   <label>  Distance to the Device from eyes:</label> </b>
+<span class="tooltiptext">distance from the tip of the elbow to the tip of the middle finger</span>
+</div>
+ <select name="distance">
+	<option value=0>Greater than Forearm length</option>
+	<option value=1>Less than Forearm length</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip">   <label>  Level of keeping the device:</label> </b>
+</div>
+ <select name="level">
+	<option value=1>At Eye Level</option>
+	<option value=0>Above Eye Level</option>
+         <option value=2>Below Eye Level</option>
+    </select>
+</div>
+
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip">   <label>  Using Screen glasses/Corrective glasses with Blue filter:</label> </b>
+</div>
+ <select name="screen glass">
+	<option value=1>Yes</option>
+	<option value=0>No</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip">   <label>  Frequency of taking breaks:</label> </b>
+<span class="tooltiptext">Frequency of taking breaks while viewing screens</span>
+</div>
+ <select name="break">
+	<option value=2>Per every 20 minutes</option>
+	<option value=3>Per every 60 minutes</option>
+        <option value=1>Per every 2 hours</option>
+        <option value=0>After more than 2 hours</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip">   <label>  Habit of Voluntary Blinking:</label> </b>
+</div>
+ <select name="blink">
+	<option value=1>Yes</option>
+	<option value=0>No</option>
+    </select>
+</div>
+
+<div class="inputfield" "><br> <b>
+<div class="tooltip">   <label>  Frequency of consuming healthy foods:</label> </b>
+<span class="tooltiptext">Eggs/Green leaves/Salmon etc.</span>
+</div>
+
+ <select name="health">
+	<option value=0>Never</option>
+	<option value=1>Rarely</option>
+        <option value=2>Sometimes</option>
+        <option value=3>Usually</option>
+    </select>
+</div>
+
+<center>
+<div class="inputfield">
+<button id="btn" >Check</button>
+      </div></center>
+
+
+</form>
+</div>
+</div>
+</body>
+</html>
